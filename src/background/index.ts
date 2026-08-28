@@ -12,7 +12,7 @@ chrome.runtime.onInstalled.addListener(async () => {
 
 // Broadcast settings changes to all Proton Mail content scripts
 chrome.storage.onChanged.addListener(async (changes, area) => {
-  if (area !== 'sync' || !changes.settings) return
+  if (area !== 'local' || !changes.settings) return
 
   const newSettings = changes.settings.newValue as ProtonFlowSettings
   const tabs = await chrome.tabs.query({ url: 'https://mail.proton.me/*' })
